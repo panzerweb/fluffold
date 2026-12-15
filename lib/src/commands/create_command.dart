@@ -41,7 +41,8 @@ class CreateCommand extends Command<void> {
     argParser.addOption(
       'state',
       abbr: 's',
-      help: 'State Management Solution (bloc, riverpod, provider)',
+      help:
+          'State Management Solution (flutter_bloc, flutter_riverpod, provider)',
       allowed: allowedOptions,
     );
   }
@@ -66,6 +67,8 @@ class CreateCommand extends Command<void> {
     final String chosenPackage = flagState != null
         ? stateManagementChoice.chooseStateManagement(flagState)!
         : _promptForStateManagement();
+
+    print("Chosen state: $chosenPackage");
 
     // Register the values
     ProjectConfig.initialize(

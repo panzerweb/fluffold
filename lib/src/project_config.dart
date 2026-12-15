@@ -25,35 +25,46 @@
 
 */
 
+import 'package:path/path.dart' as p;
+
 class ProjectConfig {
   static ProjectConfig? _instance;
 
   final String projectName;
   final String stateManagement;
+  final String rootPath;
 
-  ProjectConfig._({required this.projectName, required this.stateManagement});
+  ProjectConfig._({
+    required this.projectName,
+    required this.stateManagement,
+    required this.rootPath,
+  });
 
-  // Call this once in your Command's run() method
   static void initialize({
     required String projectName,
     required String stateManagement,
+    String? rootPath,
   }) {
     _instance = ProjectConfig._(
       projectName: projectName,
       stateManagement: stateManagement,
+      rootPath: p.normalize(p.absolute(rootPath ?? projectName)),
     );
   }
 
-  // Access anywhere in the CLI
+  static bool get isInitialized => _instance != null;
+
   static ProjectConfig get instance {
-    if (_instance == null) {
-      throw StateError("ProjectConfig must be initialized before use");
+    final config = _instance;
+
+    if (config == null) {
+      throw StateError('ProjectConfig must be initialized before use');
     }
-    return _instance!;
+
+    return config;
   }
 
-  // Getters
-  String get rootPath => projectName;
-  String get libPath => '$projectName/lib';
-  String get pubspecPath => '$projectName/pubspec.yaml';
+  String get libPath => p.join(rootPath, 'lib');
+
+  String get pubspecPath => p.join(rootPath, 'pubspec.yaml');
 }

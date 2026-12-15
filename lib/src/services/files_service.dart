@@ -10,7 +10,7 @@ class FilesService {
 
   FilesService(this.fileGenerator);
 
-  String get _root => ProjectConfig.instance.rootPath;
+  String get _root => ProjectConfig.instance.libPath;
 
   Future<void> generateCoreFiles({bool overwrite = false}) async {
     await generateLocatorFile(overwrite: overwrite);
@@ -22,7 +22,7 @@ class FilesService {
   // Generate locator file
   // Call a template generator for the locator
   Future<void> generateLocatorFile({bool overwrite = false}) async {
-    final servicesPath = p.join(_root, 'lib', 'core', 'services');
+    final servicesPath = p.join(_root, 'core', 'services');
 
     await fileGenerator.generateFile(
       path: servicesPath,
@@ -35,7 +35,7 @@ class FilesService {
   // Generate routes file
   // Call a template generator for the routes file to setup basic routing
   Future<void> generateRoutingFile({bool overwrite = false}) async {
-    final routingPath = p.join(_root, 'lib', 'core', 'router');
+    final routingPath = p.join(_root, 'core', 'router');
 
     const fileContent = '''
 class AppRoutes {}
@@ -52,7 +52,7 @@ class AppRoutes {}
   // Generate app colors file
   // Call a template generator for the routes file to setup basic app color
   Future<void> generateAppColors({bool overwrite = false}) async {
-    final stylesPath = p.join(_root, 'lib', 'core', 'styles');
+    final stylesPath = p.join(_root, 'core', 'styles');
 
     const fileContent = '''
 class AppColors {}
@@ -69,7 +69,7 @@ class AppColors {}
   // Generate app text styles file
   // Call a template generator for the routes file to setup basic text styles
   Future<void> generateAppTextStyles({bool overwrite = false}) async {
-    final stylesPath = p.join(_root, 'lib', 'core', 'styles');
+    final stylesPath = p.join(_root, 'core', 'styles');
 
     const fileContent = '''
 class AppTextStyles {}

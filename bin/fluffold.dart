@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:args/command_runner.dart';
 import 'package:fluffold/fluffold.dart' as fluffold;
+import 'package:fluffold/src/cli_banner.dart';
 import 'package:fluffold/src/generators/directory_generator.dart';
 import 'package:fluffold/src/generators/file_generator.dart';
 import 'package:fluffold/src/services/files_service.dart';
@@ -29,12 +30,23 @@ Future<void> main(List<String> arguments) async {
   runner.addCommand(fluffold.GenerateFilesCommand(filesService: filesService));
 
   try {
+    final isGlobalHelp =
+        arguments.isEmpty ||
+        (arguments.length == 1 &&
+            ['--help', '-h', 'help'].contains(arguments.first));
+
+    if (isGlobalHelp) {
+      CliBanner.display();
+      CliBanner.displayExamples();
+    }
+
     await runner.run(arguments);
   } on UsageException catch (error) {
     stderr.writeln(error);
     exitCode = 64;
-  } catch (error) {
+  } catch (error, stackTrace) {
     stderr.writeln('Error: $error');
+    stderr.writeln(stackTrace);
     exitCode = 1;
   }
 }
