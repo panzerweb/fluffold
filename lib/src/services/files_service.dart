@@ -1,6 +1,9 @@
 import 'package:fluffold/src/generators/main_file_generator.dart';
 import 'package:fluffold/src/services/strategy_factory.dart';
+import 'package:fluffold/src/template/core/app_colors_template.dart';
+import 'package:fluffold/src/template/core/app_text_styles_template.dart';
 import 'package:fluffold/src/template/core/locator_template.dart';
+import 'package:fluffold/src/template/core/routes_template.dart';
 import 'package:path/path.dart' as p;
 import 'package:fluffold/src/generators/file_generator.dart';
 import 'package:fluffold/src/project_config.dart';
@@ -37,14 +40,10 @@ class FilesService {
   Future<void> generateRoutingFile({bool overwrite = false}) async {
     final routingPath = p.join(_root, 'core', 'router');
 
-    const fileContent = '''
-class AppRoutes {}
-''';
-
     await fileGenerator.generateFile(
       path: routingPath,
       fileNameWithExtension: 'app_routes.dart',
-      content: fileContent,
+      content: RoutesTemplate.content,
       overwrite: overwrite,
     );
   }
@@ -54,14 +53,10 @@ class AppRoutes {}
   Future<void> generateAppColors({bool overwrite = false}) async {
     final stylesPath = p.join(_root, 'core', 'styles');
 
-    const fileContent = '''
-class AppColors {}
-''';
-
     await fileGenerator.generateFile(
       path: stylesPath,
       fileNameWithExtension: 'app_colors.dart',
-      content: fileContent,
+      content: AppColorsTemplate.content,
       overwrite: overwrite,
     );
   }
@@ -71,14 +66,10 @@ class AppColors {}
   Future<void> generateAppTextStyles({bool overwrite = false}) async {
     final stylesPath = p.join(_root, 'core', 'styles');
 
-    const fileContent = '''
-class AppTextStyles {}
-''';
-
     await fileGenerator.generateFile(
       path: stylesPath,
       fileNameWithExtension: 'app_text_styles.dart',
-      content: fileContent,
+      content: AppTextStylesTemplate.content,
       overwrite: overwrite,
     );
   }
