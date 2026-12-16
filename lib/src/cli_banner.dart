@@ -68,6 +68,13 @@ class CliBanner {
       'Regenerate and overwrite existing foundational files.',
     );
 
+    stdout.writeln(_style('Environment Setup (Windows)', bold));
+    _example('fluffold doctor', 'Check the development environment.');
+    _example(
+      'fluffold setup-path',
+      'Configure Dart CLI tool directories in PATH.',
+    );
+
     stdout.writeln();
   }
 

@@ -16,6 +16,7 @@ Future<void> main(List<String> arguments) async {
   // Initialize services
   final FlutterServices flutterServices = FlutterServices();
   final FilesService filesService = FilesService(fileGenerator);
+  final environmentService = fluffold.EnvironmentService();
 
   final runner = CommandRunner<void>('fluffold', 'Flutter scaffolding CLI');
 
@@ -28,6 +29,12 @@ Future<void> main(List<String> arguments) async {
   );
 
   runner.addCommand(fluffold.GenerateFilesCommand(filesService: filesService));
+  runner.addCommand(
+    fluffold.DoctorCommand(environmentService: environmentService),
+  );
+  runner.addCommand(
+    fluffold.SetupPathCommand(environmentService: environmentService),
+  );
 
   try {
     final isGlobalHelp =

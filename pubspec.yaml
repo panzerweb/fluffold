@@ -1,7 +1,8 @@
 name: fluffold
-description: A sample command-line application.
-version: 1.0.0
-# repository: https://github.com/my_org/my_repo
+description: A Flutter scaffolding CLI for generating structured projects and feature templates.
+version: 0.1.0
+repository: https://github.com/panzerweb/fluffold
+issue_tracker: https://github.com/panzerweb/fluffold/issues
 
 environment:
   sdk: ^3.11.5
