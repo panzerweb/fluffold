@@ -77,6 +77,13 @@ class CreateCommand extends Command<void> {
     );
 
     print("Creating Flutter project: $projectName");
+    print(
+      '======================READ ME========================\n'
+      'Recommended next steps if you want to generate the files:\n'
+      '  cd $projectName\n'
+      '  fluffold generate-files\n'
+      '=====================================================\n',
+    );
     final isProjectCreated = await flutterServices.createFlutterApp(
       projectName,
     );
@@ -95,7 +102,7 @@ class CreateCommand extends Command<void> {
     await directoryGenerator.generateDirectories(projectName);
 
     print(
-      "Flutter project ($projectName | State Management Package: $chosenPackage) created successfully",
+      'Flutter project ($projectName | State Management Package: $chosenPackage) created successfully!\n',
     );
   }
 

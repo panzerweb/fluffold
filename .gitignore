@@ -1,5 +1,7 @@
 # https://dart.dev/guides/libraries/private-files
 # Created by `dart pub`
+# Prevent Pub validation from following a parent entry returned by directory listing.
+../
 .dart_tool/
 build/
 dist/
