@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:args/command_runner.dart';
+import 'package:fluffold/src/models/file_entity.dart';
 import 'package:fluffold/src/project_config.dart';
 import 'package:fluffold/src/services/files_service.dart';
+import 'package:fluffold/src/utils/file_generation_reporter.dart';
 
 /*
   Main generate files command
@@ -46,6 +48,7 @@ class GenerateFilesCommand extends Command<void> {
     final content = pubspecFile.readAsStringSync();
     final projectName = _extractProjectName(content);
     final stateManagement = _detectStateManagement(content);
+    final results = <FileGenerationResult>[];
 
     print("Chosen state: $stateManagement");
 
@@ -60,12 +63,15 @@ class GenerateFilesCommand extends Command<void> {
     // force to recreate the file if its existing.
     final overwrite = argResults!['force'] as bool;
 
-    await filesService.generateCoreFiles(overwrite: overwrite);
-    await filesService.generateMainFile(
-      stateManagement: chosenState,
-      overwrite: true,
+    results.addAll(await filesService.generateCoreFiles(overwrite: overwrite));
+    results.add(
+      await filesService.generateMainFile(
+        stateManagement: chosenState,
+        overwrite: true,
+      ),
     );
-    print('Files generated successfully!');
+
+    FileGenerationReporter.display(results);
   }
 
   String _extractProjectName(String pubspecContent) {
