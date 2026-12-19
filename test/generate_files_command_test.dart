@@ -67,6 +67,8 @@ dependencies:
           ['services', 'service_locator.dart'],
           ['styles', 'app_colors.dart'],
           ['styles', 'app_text_styles.dart'],
+          ['styles', 'app_theme.dart'],
+          ['constants', 'app_constants.dart'],
         ]) {
           expect(
             File(
@@ -85,5 +87,38 @@ dependencies:
     expect(result.exitCode, 64);
     expect(result.stderr, contains('No pubspec.yaml found.'));
     expect(Directory(p.join(project.path, 'lib')).existsSync(), isFalse);
+  });
+
+  test('preserves existing core files without force', () async {
+    await File(p.join(project.path, 'pubspec.yaml')).writeAsString('''
+name: accountee
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_bloc: any
+''');
+
+    final routes = File(
+      p.join(project.path, 'lib', 'core', 'router', 'app_routes.dart'),
+    );
+
+    await routes.parent.create(recursive: true);
+    await routes.writeAsString('// My customized routes');
+
+    final result = await generate();
+
+    expect(
+      result.exitCode,
+      0,
+      reason:
+          '''
+STDOUT:
+${result.stdout}
+
+STDERR:
+${result.stderr}
+''',
+    );
+    expect(await routes.readAsString(), equals('// My customized routes'));
   });
 }

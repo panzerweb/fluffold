@@ -10,3 +10,8 @@ coverage/
 .env.*
 *.exe
 *.log
+
+./test_app
+test_app
+./test_app/
+test_app/
